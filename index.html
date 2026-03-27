@@ -1,0 +1,466 @@
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NEXUS | Premium Trading Card Platform</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        display: ['Space Grotesk', 'sans-serif'],
+                    },
+                    colors: {
+                        nexus: {
+                            black: '#050507',
+                            dark: '#0a0a0f',
+                            panel: '#12121a',
+                            primary: '#00f0ff', // Cyan
+                            secondary: '#7000ff', // Purple
+                            accent: '#ffffff'
+                        }
+                    },
+                    backgroundImage: {
+                        'holo-gradient': 'linear-gradient(135deg, rgba(255,255,255,0.1) 0%, rgba(255,255,255,0.05) 100%)',
+                        'tech-grid': "url(\"data:image/svg+xml,%3Csvg width='40' height='40' viewBox='0 0 40 40' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='%231a1a2e' fill-opacity='0.4' fill-rule='evenodd'%3E%3Cpath d='M0 40L40 0H20L0 20M40 40V20L20 40'/%3E%3C/g%3E%3C/svg%3E\")",
+                        'glow-conic': 'conic-gradient(from 180deg at 50% 50%, #00f0ff 0deg, #7000ff 180deg, #00f0ff 360deg)'
+                    },
+                    boxShadow: {
+                        'neon': '0 0 20px rgba(0, 240, 255, 0.3)',
+                        'neon-purple': '0 0 20px rgba(112, 0, 255, 0.3)',
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Custom Styles for Holographic & High-Tech Effects */
+        body {
+            background-color: #050507;
+            color: #ffffff;
+            overflow-x: hidden;
+        }
+
+        /* The "Holographic" Card Effect */
+        .holo-card {
+            position: relative;
+            background: rgba(255, 255, 255, 0.03);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            overflow: hidden;
+            transition: all 0.3s ease;
+        }
+
+        .holo-card::before {
+            content: '';
+            position: absolute;
+            top: 0; left: -100%;
+            width: 50%;
+            height: 100%;
+            background: linear-gradient(to right, transparent, rgba(255,255,255,0.1), transparent);
+            transform: skewX(-25deg);
+            transition: 0.5s;
+        }
+
+        /* Geometric Overlay Pattern */
+        .geo-overlay {
+            background-image: 
+                linear-gradient(rgba(0, 240, 255, 0.03) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(0, 240, 255, 0.03) 1px, transparent 1px);
+            background-size: 20px 20px;
+        }
+
+        /* Gradient Text */
+        .text-gradient {
+            background: linear-gradient(to right, #00f0ff, #7000ff);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #0a0a0f; 
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #333; 
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #00f0ff; 
+        }
+
+        /* Utility for glassmorphism */
+        .glass-panel {
+            background: rgba(18, 18, 26, 0.7);
+            backdrop-filter: blur(12px);
+            border-top: 1px solid rgba(255,255,255,0.05);
+            border-bottom: 1px solid rgba(255,255,255,0.05);
+        }
+    </style>
+</head>
+<body class="antialiased selection:bg-nexus-primary selection:text-black">
+
+    <!-- Navigation -->
+    <nav class="fixed w-full z-50 glass-panel">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-20">
+                <div class="flex-shrink-0">
+                    <img class="h-16 w-auto" src="https://i.postimg.cc/597DBMn1/logo1.png" alt="Nexus Logo">
+                    <!-- <img class="h-10 w-auto" src="https://i.postimg.cc/K8PSNbSN/logo-transparency-01.png" alt="Nexus Logo"> -->
+                </div>
+                <div class="hidden md:block">
+                    <div class="ml-10 flex items-baseline space-x-8">
+                        <a href="#" class="text-gray-300 hover:text-white px-3 py-2 rounded-md text-sm font-medium transition-colors">Marketplace</a>
+                        <a href="#" class="text-gray-300 hover:text-white px-3 py-2 rounded-md text-sm font-medium transition-colors">Grading</a>
+                        <a href="#" class="text-gray-300 hover:text-white px-3 py-2 rounded-md text-sm font-medium transition-colors">Authentication</a>
+                        <a href="#" class="text-gray-300 hover:text-white px-3 py-2 rounded-md text-sm font-medium transition-colors">Data</a>
+                    </div>
+                </div>
+                <div>
+                    <a href="#" class="bg-white text-black hover:bg-nexus-primary hover:shadow-neon px-6 py-2.5 rounded-full text-sm font-bold transition-all duration-300">
+                        Connect Wallet
+                    </a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="relative pt-32 pb-20 lg:pt-48 lg:pb-32 overflow-hidden">
+        <!-- Background Elements -->
+        <div class="absolute top-0 left-1/2 w-full -translate-x-1/2 h-full z-0 pointer-events-none">
+            <div class="absolute top-20 left-10 w-72 h-72 bg-nexus-secondary rounded-full mix-blend-multiply filter blur-[128px] opacity-20 animate-pulse"></div>
+            <div class="absolute top-40 right-10 w-96 h-96 bg-nexus-primary rounded-full mix-blend-multiply filter blur-[128px] opacity-20"></div>
+            <div class="absolute inset-0 bg-tech-grid opacity-20"></div>
+        </div>
+
+        <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+                
+                <!-- Hero Text -->
+                <div class="text-center lg:text-left">
+                    <div class="inline-flex items-center px-3 py-1 rounded-full border border-nexus-primary/30 bg-nexus-primary/10 text-nexus-primary text-xs font-semibold tracking-wide uppercase mb-6">
+                        <span class="w-2 h-2 rounded-full bg-nexus-primary mr-2 animate-pulse"></span>
+                        Next Gen Trading
+                    </div>
+                    <h1 class="text-5xl lg:text-7xl font-display font-bold tracking-tight mb-6 leading-tight">
+                        The Future of <br>
+                        <span class="text-gradient">Digital Assets</span>
+                    </h1>
+                    <p class="text-lg text-gray-400 mb-8 max-w-2xl mx-auto lg:mx-0 font-light leading-relaxed">
+                        Experience the ultimate platform for high-value trading cards. Secure authentication, real-time market data, and holographic-grade security.
+                    </p>
+                    <div class="flex flex-col sm:flex-row gap-4 justify-center lg:justify-start">
+                        <button class="bg-gradient-to-r from-nexus-primary to-blue-600 text-white px-8 py-4 rounded-lg font-bold text-sm tracking-wide hover:shadow-neon transition-all transform hover:-translate-y-1">
+                            Explore Marketplace
+                        </button>
+                        <button class="border border-white/20 bg-white/5 text-white px-8 py-4 rounded-lg font-bold text-sm tracking-wide hover:bg-white/10 transition-all">
+                            View Grading Standards
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Hero Visual (Simulated Card Stack) -->
+                <div class="relative h-[500px] w-full flex items-center justify-center perspective-1000">
+                    <!-- Abstract Geometric Shapes behind card -->
+                    <div class="absolute inset-0 bg-gradient-to-tr from-nexus-panel to-transparent rounded-3xl transform rotate-6 scale-95 border border-white/5"></div>
+                    
+                    <!-- Main Card Visual -->
+                    <div class="relative w-80 h-[450px] bg-gray-900 rounded-xl shadow-2xl border border-white/10 overflow-hidden group transform rotate-y-12 transition-transform duration-500">
+                        <!-- Holographic Foil Overlay -->
+                        <div class="absolute inset-0 bg-gradient-to-tr from-white/20 via-transparent to-transparent z-20 pointer-events-none"></div>
+                        <div class="absolute inset-0 bg-gradient-to-b from-transparent via-transparent to-black/80 z-20 pointer-events-none"></div>
+                        
+                        <!-- Card Image -->
+                        <img src="https://m.media-amazon.com/images/S/aplus-media-library-service-media/2f85336d-2c7d-4233-81e1-12491ffafa42.__CR0,0,1950,1463_PT0_SX600_V1___.png?q=tbn:ANd9GcQ4qpfRML5aZuzcSd-0Y0pF9fZZBNeTMrfURw&s?q=80&w=1000&auto=format&fit=crop" alt="Featured Card" class="w-full h-full object-cover opacity-80 group-hover:scale-105 transition-transform duration-700">
+                        
+                        <!-- Card UI Overlay -->
+                        <div class="absolute bottom-0 left-0 w-full p-6 z-30">
+                            <div class="flex justify-between items-end">
+                                <div>
+                                    <p class="text-xs text-nexus-primary font-mono mb-1">GRADED 10</p>
+                                    <h3 class="text-2xl font-display font-bold text-white">Cyber Punk #001</h3>
+                                </div>
+                                <div class="text-right">
+                                    <p class="text-xs text-gray-400">Current Bid</p>
+                                    <p class="text-xl font-bold text-white">4.5 ETH</p>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Tech Corners -->
+                        <div class="absolute top-4 left-4 w-4 h-4 border-t-2 border-l-2 border-nexus-primary z-30"></div>
+                        <div class="absolute top-4 right-4 w-4 h-4 border-t-2 border-r-2 border-nexus-primary z-30"></div>
+                        <div class="absolute bottom-4 left-4 w-4 h-4 border-b-2 border-l-2 border-nexus-primary z-30"></div>
+                        <div class="absolute bottom-4 right-4 w-4 h-4 border-b-2 border-r-2 border-nexus-primary z-30"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Stats / Ticker Section -->
+    <div class="border-y border-white/5 bg-nexus-dark/50 backdrop-blur-sm">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-8 text-center">
+                <div>
+                    <p class="text-3xl font-display font-bold text-white">$42M+</p>
+                    <p class="text-sm text-gray-500 uppercase tracking-wider mt-1">Volume Traded</p>
+                </div>
+                <div>
+                    <p class="text-3xl font-display font-bold text-white">150k+</p>
+                    <p class="text-sm text-gray-500 uppercase tracking-wider mt-1">Cards Graded</p>
+                </div>
+                <div>
+                    <p class="text-3xl font-display font-bold text-white">0.02s</p>
+                    <p class="text-sm text-gray-500 uppercase tracking-wider mt-1">Latency</p>
+                </div>
+                <div>
+                    <p class="text-3xl font-display font-bold text-white">100%</p>
+                    <p class="text-sm text-gray-500 uppercase tracking-wider mt-1">Verified Authentic</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Features Section (Bespoke Graphics) -->
+    <section class="py-24 relative">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <h2 class="text-3xl md:text-4xl font-display font-bold mb-4">Engineered for <span class="text-gradient">Collectors</span></h2>
+                <p class="text-gray-400 max-w-2xl mx-auto">Our proprietary technology ensures every card is authenticated, graded, and secured with military-grade encryption.</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                
+                <!-- Feature 1: Authentication -->
+                <div class="holo-card rounded-2xl p-8 group">
+                    <div class="h-48 w-full bg-gray-800 rounded-lg mb-6 overflow-hidden relative">
+                        <!-- Abstract Graphic -->
+                        <div class="absolute inset-0 bg-gradient-to-br from-blue-900/20 to-black"></div>
+                        <svg class="w-full h-full text-nexus-primary/20" viewBox="0 0 100 100" preserveAspectRatio="none">
+                            <path d="M0 100 L50 0 L100 100 Z" fill="none" stroke="currentColor" stroke-width="0.5" />
+                            <circle cx="50" cy="50" r="20" fill="none" stroke="currentColor" stroke-width="0.5" />
+                            <rect x="20" y="20" width="60" height="60" fill="none" stroke="currentColor" stroke-width="0.5" />
+                        </svg>
+                        <div class="absolute inset-0 flex items-center justify-center">
+                             <img style="width:318px; height:192px;"src="https://images.ctfassets.net/23aumh6u8s0i/4kpxPDxFDxdGqV32hokjir/a01f549fd32e80da2f9bdf850b27ed7b/CITRBlog.png">
+                            <!-- <svg xmlns="http://www.w3.org/2000/svg" class="h-16 w-16 text-white drop-shadow-[0_0_10px_rgba(0,240,255,0.5)]" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" />
+                            </svg> -->
+                        </div>
+                    </div>
+                    <h3 class="text-xl font-bold text-white mb-2">AI Authentication</h3>
+                    <p class="text-gray-400 text-sm leading-relaxed">
+                        Proprietary algorithms scan micro-print patterns to verify authenticity instantly.
+                    </p>
+                </div>
+
+                <!-- Feature 2: Grading -->
+                <div class="holo-card rounded-2xl p-8 group">
+                    <div class="h-48 w-full bg-gray-800 rounded-lg mb-6 overflow-hidden relative">
+                        <div class="absolute inset-0 bg-gradient-to-br from-purple-900/20 to-black"></div>
+                        <svg class="w-full h-full text-nexus-secondary/20" viewBox="0 0 100 100" preserveAspectRatio="none">
+                            <circle cx="50" cy="50" r="40" stroke="currentColor" stroke-width="0.5" fill="none" stroke-dasharray="4 4"/>
+                            <path d="M50 10 L50 50 L80 80" stroke="currentColor" stroke-width="1" fill="none"/>
+                        </svg>
+                        <div class="absolute inset-0 flex items-center justify-center">
+                             <img style="width:318px; height:192px;"src="https://img.freepik.com/premium-photo/precision-grading-engineering-excellence_1257223-29863.jpg">
+                            <!-- <svg xmlns="http://www.w3.org/2000/svg" class="h-16 w-16 text-white drop-shadow-[0_0_10px_rgba(112,0,255,0.5)]" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0zM10 7v3m0 0v3m0-3h3m-3 0H7" />
+                            </svg> -->
+                        </div>
+                    </div>
+                    <h3 class="text-xl font-bold text-white mb-2">Precision Grading</h3>
+                    <p class="text-gray-400 text-sm leading-relaxed">
+                        Sub-micron analysis of corners, edges, and surface for the most accurate grade.
+                    </p>
+                </div>
+
+                <!-- Feature 3: Marketplace -->
+                <div class="holo-card rounded-2xl p-8 group">
+                    <div class="h-48 w-full bg-gray-800 rounded-lg mb-6 overflow-hidden relative">
+                        <div class="absolute inset-0 bg-gradient-to-br from-cyan-900/20 to-black"></div>
+                        <svg class="w-full h-full text-nexus-primary/20" viewBox="0 0 100 100" preserveAspectRatio="none">
+                            <rect x="10" y="30" width="80" height="40" rx="4" stroke="currentColor" stroke-width="1" fill="none"/>
+                            <line x1="10" y1="50" x2="90" y2="50" stroke="currentColor" stroke-width="0.5"/>
+                        </svg>
+                        <div class="absolute inset-0 flex items-center justify-center">
+                            <img style="width:318px; height:192px;"src="https://i.postimg.cc/k5MrmNcf/Instant-Liquidity.png">
+                            <!-- <svg xmlns="http://www.w3.org/2000/svg" class="h-16 w-16 text-white drop-shadow-[0_0_10px_rgba(0,240,255,0.5)]" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M13 10V3L4 14h7v7l9-11h-7z" />
+                            </svg> -->
+                        </div>
+                    </div>
+                    <h3 class="text-xl font-bold text-white mb-2">Instant Liquidity</h3>
+                    <p class="text-gray-400 text-sm leading-relaxed">
+                        Buy and sell instantly with zero friction. Real-time price tracking and analytics.
+                    </p>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Featured Drops / Cards Section -->
+    <section class="py-20 bg-nexus-panel/30 border-t border-white/5">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-end mb-12">
+                <div>
+                    <h2 class="text-3xl font-display font-bold text-white">Trending Assets</h2>
+                    <p class="text-gray-400 mt-2">Curated high-value drops available now.</p>
+                </div>
+                <a href="#" class="text-nexus-primary hover:text-white transition-colors text-sm font-medium flex items-center">
+                    View All <span class="ml-1">→</span>
+                </a>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+                
+                <!-- Card Item 1 -->
+                <div class="group cursor-pointer">
+                    <div class="relative aspect-[3/4] rounded-lg overflow-hidden mb-4 border border-white/10 bg-gray-900">
+                        <img src="https://images.mubicdn.net/images/film/154627/cache-146791-1745492807/image-w1280.jpg?q=80&w=600&auto=format&fit=crop" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500" alt="Card">
+                        <div class="absolute top-2 right-2 bg-black/80 backdrop-blur px-2 py-1 rounded text-xs font-mono text-nexus-primary border border-nexus-primary/30">
+                            PSA 10
+                        </div>
+                        <!-- Holographic shine on hover -->
+                        <div class="absolute inset-0 bg-gradient-to-tr from-white/0 via-white/10 to-white/0 opacity-0 group-hover:opacity-100 transition-opacity duration-300 pointer-events-none"></div>
+                    </div>
+                    <h4 class="text-white font-medium group-hover:text-nexus-primary transition-colors">Neon Genesis #42</h4>
+                    <div class="flex justify-between items-center mt-1">
+                        <span class="text-gray-500 text-sm">Last: 2.1 ETH</span>
+                        <span class="text-white font-bold text-sm">2.5 ETH</span>
+                    </div>
+                </div>
+
+                <!-- Card Item 2 -->
+                <div class="group cursor-pointer">
+                    <div class="relative aspect-[3/4] rounded-lg overflow-hidden mb-4 border border-white/10 bg-gray-900">
+                        <img src="https://neosabers.com/cdn/shop/files/limited-edition-cybers-quare.png?v=1717471111&width=1080?q=80&w=600&auto=format&fit=crop" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500" alt="Card">
+                        <div class="absolute top-2 right-2 bg-black/80 backdrop-blur px-2 py-1 rounded text-xs font-mono text-nexus-primary border border-nexus-primary/30">
+                            PSA 9.5
+                        </div>
+                        <div class="absolute inset-0 bg-gradient-to-tr from-white/0 via-white/10 to-white/0 opacity-0 group-hover:opacity-100 transition-opacity duration-300 pointer-events-none"></div>
+                    </div>
+                    <h4 class="text-white font-medium group-hover:text-nexus-primary transition-colors">Cyber Samurai</h4>
+                    <div class="flex justify-between items-center mt-1">
+                        <span class="text-gray-500 text-sm">Last: 1.8 ETH</span>
+                        <span class="text-white font-bold text-sm">1.9 ETH</span>
+                    </div>
+                </div>
+
+                <!-- Card Item 3 -->
+                <div class="group cursor-pointer">
+                    <div class="relative aspect-[3/4] rounded-lg overflow-hidden mb-4 border border-white/10 bg-gray-900">
+                        <img src="https://is1-ssl.mzstatic.com/image/thumb/Music128/v4/f3/14/2e/f3142ebf-9226-c977-188f-a4a789d4279f/886447219355.jpg/1200x630bb.jpg?q=80&w=600&auto=format&fit=crop" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500" alt="Card">
+                        <div class="absolute top-2 right-2 bg-black/80 backdrop-blur px-2 py-1 rounded text-xs font-mono text-nexus-primary border border-nexus-primary/30">
+                            BGS 10
+                        </div>
+                        <div class="absolute inset-0 bg-gradient-to-tr from-white/0 via-white/10 to-white/0 opacity-0 group-hover:opacity-100 transition-opacity duration-300 pointer-events-none"></div>
+                    </div>
+                    <h4 class="text-white font-medium group-hover:text-nexus-primary transition-colors">Void Walker</h4>
+                    <div class="flex justify-between items-center mt-1">
+                        <span class="text-gray-500 text-sm">Last: 5.0 ETH</span>
+                        <span class="text-white font-bold text-sm">5.2 ETH</span>
+                    </div>
+                </div>
+
+                <!-- Card Item 4 -->
+                <div class="group cursor-pointer">
+                    <div class="relative aspect-[3/4] rounded-lg overflow-hidden mb-4 border border-white/10 bg-gray-900">
+                        <img src="https://en.cryptonomist.ch/wp-content/uploads/2026/01/ethereum-security.jpeg?q=80&w=600&auto=format&fit=crop" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500" alt="Card">
+                        <div class="absolute top-2 right-2 bg-black/80 backdrop-blur px-2 py-1 rounded text-xs font-mono text-nexus-primary border border-nexus-primary/30">
+                            PSA 10
+                        </div>
+                        <div class="absolute inset-0 bg-gradient-to-tr from-white/0 via-white/10 to-white/0 opacity-0 group-hover:opacity-100 transition-opacity duration-300 pointer-events-none"></div>
+                    </div>
+                    <h4 class="text-white font-medium group-hover:text-nexus-primary transition-colors">Quantum Flux</h4>
+                    <div class="flex justify-between items-center mt-1">
+                        <span class="text-gray-500 text-sm">Last: 0.9 ETH</span>
+                        <span class="text-white font-bold text-sm">1.1 ETH</span>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="py-24 relative overflow-hidden">
+        <div class="absolute inset-0 bg-gradient-to-b from-nexus-black to-nexus-primary/10"></div>
+        <div class="max-w-4xl mx-auto px-4 relative z-10 text-center">
+            <h2 class="text-4xl md:text-5xl font-display font-bold mb-6">Ready to upgrade your collection?</h2>
+            <p class="text-xl text-gray-400 mb-10">Join thousands of collectors using Nexus to secure, grade, and trade the world's most valuable assets.</p>
+            <button class="bg-white text-black px-10 py-4 rounded-full font-bold text-lg hover:bg-nexus-primary hover:shadow-neon transition-all transform hover:-translate-y-1">
+                Get Started Now
+            </button>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="border-t border-white/10 bg-nexus-black pt-16 pb-8">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-8 mb-12">
+                <div>
+                    <h4 class="text-white font-bold mb-4">Platform</h4>
+                    <ul class="space-y-2 text-sm text-gray-500">
+                        <li><a href="#" class="hover:text-nexus-primary transition-colors">Marketplace</a></li>
+                        <li><a href="#" class="hover:text-nexus-primary transition-colors">Grading Services</a></li>
+                        <li><a href="#" class="hover:text-nexus-primary transition-colors">Vault</a></li>
+                        <li><a href="#" class="hover:text-nexus-primary transition-colors">API</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="text-white font-bold mb-4">Company</h4>
+                    <ul class="space-y-2 text-sm text-gray-500">
+                        <li><a href="#" class="hover:text-nexus-primary transition-colors">About Us</a></li>
+                        <li><a href="#" class="hover:text-nexus-primary transition-colors">Careers</a></li>
+                        <li><a href="#" class="hover:text-nexus-primary transition-colors">Press</a></li>
+                        <li><a href="#" class="hover:text-nexus-primary transition-colors">Contact</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="text-white font-bold mb-4">Legal</h4>
+                    <ul class="space-y-2 text-sm text-gray-500">
+                        <li><a href="#" class="hover:text-nexus-primary transition-colors">Terms of Service</a></li>
+                        <li><a href="#" class="hover:text-nexus-primary transition-colors">Privacy Policy</a></li>
+                        <li><a href="#" class="hover:text-nexus-primary transition-colors">Cookie Policy</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="text-white font-bold mb-4">Connect</h4>
+                    <div class="flex space-x-4">
+                        <a href="#" class="w-10 h-10 rounded-full bg-white/5 flex items-center justify-center text-gray-400 hover:bg-nexus-primary hover:text-black transition-all">
+                            <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M24 4.557c-.883.392-1.832.656-2.828.775 1.017-.609 1.798-1.574 2.165-2.724-.951.564-2.005.974-3.127 1.195-.897-.957-2.178-1.555-3.594-1.555-3.179 0-5.515 2.966-4.797 6.045-4.091-.205-7.719-2.165-10.148-5.144-1.29 2.213-.669 5.108 1.523 6.574-.806-.026-1.566-.247-2.229-.616-.054 2.281 1.581 4.415 3.949 4.89-.693.188-1.452.232-2.224.084.626 1.956 2.444 3.379 4.6 3.419-2.07 1.623-4.678 2.348-7.29 2.04 2.179 1.397 4.768 2.212 7.548 2.212 9.142 0 14.307-7.721 13.995-14.646.962-.695 1.797-1.562 2.457-2.549z"/></svg>
+                        </a>
+                        <a href="#" class="w-10 h-10 rounded-full bg-white/5 flex items-center justify-center text-gray-400 hover:bg-nexus-primary hover:text-black transition-all">
+                            <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
+                        </a>
+                    </div>
+                </div>
+            </div>
+            <div class="border-t border-white/10 pt-8 flex flex-col md:flex-row justify-between items-center">
+                <div class="flex items-center mb-4 md:mb-0">
+                    <img class="h-10 w-auto opacity-50" src="https://i.postimg.cc/K8PSNbSN/logo-transparency-01.png" alt="Nexus Logo">
+                    <span style="color:white;" class="ml-3 text-gray-500 text-sm">© 2026 Nexus Trading. All rights reserved developed by Zannatul.</span>
+                </div>
+                <div class="flex space-x-6 text-sm text-gray-600">
+                    <span>Designed for the future.</span>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+</body>
+</html>
